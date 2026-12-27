@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Check } from 'lucide-react';
 import { NAV_ITEMS, ServiceCategory } from './data/agencyData';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -15,7 +14,6 @@ export default function App() {
   const [inquiryContext, setInquiryContext] = useState('New Project Inquiry');
   const [inquiryService, setInquiryService] =
     useState<ServiceCategory>('Website Development');
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
     const sectionIds = NAV_ITEMS.map((item) => item.id);
@@ -44,12 +42,6 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!toastMessage) return;
-    const timer = window.setTimeout(() => setToastMessage(null), 2600);
-    return () => window.clearTimeout(timer);
-  }, [toastMessage]);
-
   const handleOpenInquiry = useCallback(
     (context = 'New Project Inquiry', defaultService?: ServiceCategory) => {
       setInquiryContext(context);
@@ -61,25 +53,20 @@ export default function App() {
     []
   );
 
-  const handleCopyContact = useCallback((label: string, value: string) => {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard
-        .writeText(value)
-        .then(() => setToastMessage(`${label} copied: ${value}`))
-        .catch(() => setToastMessage(`${label}: ${value}`));
-    } else {
-      setToastMessage(`${label}: ${value}`);
-    }
-  }, []);
-
   return (
     <div className="min-h-screen flex flex-col bg-bg-base text-text-primary">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-bg-surface focus:px-4 focus:py-3 focus:text-white focus:ring-2 focus:ring-accent-bright"
+      >
+        Skip to content
+      </a>
       <Header
         activeSection={activeSection}
         onOpenInquiry={handleOpenInquiry}
       />
 
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1">
         <Hero onOpenInquiry={handleOpenInquiry} />
         <ServicesSection onOpenInquiry={handleOpenInquiry} />
         <AudienceSection />
@@ -88,7 +75,6 @@ export default function App() {
 
       <Footer
         onOpenInquiry={handleOpenInquiry}
-        onCopyContact={handleCopyContact}
       />
 
       <InquiryModal
@@ -97,20 +83,6 @@ export default function App() {
         defaultService={inquiryService}
         onClose={() => setInquiryOpen(false)}
       />
-
-      {toastMessage && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-bg-surface text-white border border-border-strong shadow-xl rounded-full px-4 py-2.5 flex items-center gap-2 text-[13px] font-medium whitespace-nowrap"
-        >
-          <Check
-            className="w-4 h-4 text-accent-bright shrink-0"
-            aria-hidden="true"
-          />
-          <span>{toastMessage}</span>
-        </div>
-      )}
     </div>
   );
 }

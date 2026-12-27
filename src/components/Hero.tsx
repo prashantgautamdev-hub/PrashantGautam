@@ -1,6 +1,99 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { BRAND_INFO, ServiceCategory } from '../data/agencyData';
-import { InteractiveLaptop3D } from './InteractiveLaptop3D';
+
+const InteractiveLaptop3D = lazy(() =>
+  import('./InteractiveLaptop3D').then((module) => ({
+    default: module.InteractiveLaptop3D,
+  }))
+);
+
+function DeferredLaptopPreview() {
+  const previewRef = useRef<HTMLDivElement>(null);
+  const [loadInteractivePreview, setLoadInteractivePreview] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia('(max-width: 767px)');
+    const updateViewport = () => setIsMobile(mobileQuery.matches);
+    updateViewport();
+    mobileQuery.addEventListener('change', updateViewport);
+
+    if (!mobileQuery.matches) {
+      if (!('IntersectionObserver' in window)) {
+        setLoadInteractivePreview(true);
+        return () => mobileQuery.removeEventListener('change', updateViewport);
+      }
+
+      const element = previewRef.current;
+      if (element) {
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              setLoadInteractivePreview(true);
+              observer.disconnect();
+            }
+          },
+          { rootMargin: '200px' }
+        );
+        observer.observe(element);
+        return () => {
+          observer.disconnect();
+          mobileQuery.removeEventListener('change', updateViewport);
+        };
+      }
+    }
+
+    return () => mobileQuery.removeEventListener('change', updateViewport);
+  }, []);
+
+  return (
+    <div ref={previewRef} className="relative w-full h-full">
+      {loadInteractivePreview ? (
+        <Suspense
+          fallback={
+            <div
+              className="w-full h-full animate-pulse bg-gradient-to-br from-bg-surface via-bg-base to-accent-soft"
+              aria-label="Loading interactive laptop preview"
+            />
+          }
+        >
+          <InteractiveLaptop3D />
+        </Suspense>
+      ) : (
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(229,9,20,0.12),transparent_68%)]">
+          <div
+            className="w-[72%] max-w-[390px] rounded-xl border border-border-strong bg-bg-surface/90 p-5 shadow-2xl shadow-black/50 sm:p-8"
+            aria-hidden="true"
+          >
+            <div className="mb-5 flex items-center justify-between border-b border-border-subtle pb-3">
+              <span className="text-sm font-bold text-white">PG Digital</span>
+              <span className="h-2 w-14 rounded-full bg-accent/70" />
+            </div>
+            <div className="space-y-3">
+              <div className="h-3 w-3/4 rounded bg-white/80" />
+              <div className="h-3 w-1/2 rounded bg-white/35" />
+              <div className="mt-5 h-24 rounded-lg border border-accent/30 bg-gradient-to-br from-accent/30 to-bg-base sm:h-32" />
+            </div>
+          </div>
+          <div
+            className="absolute bottom-[13%] h-3 w-[78%] max-w-[430px] -skew-x-12 rounded-b-xl border border-border-strong bg-gradient-to-b from-border-strong to-bg-base"
+            aria-hidden="true"
+          />
+          {isMobile && (
+            <button
+              type="button"
+              onClick={() => setLoadInteractivePreview(true)}
+              className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-border-strong bg-bg-surface px-4 py-2 text-xs font-semibold text-white hover:border-accent-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright"
+            >
+              Load interactive 3D preview
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
 interface HeroProps {
   onOpenInquiry: (context?: string, defaultService?: ServiceCategory) => void;
@@ -98,7 +191,7 @@ export function Hero({ onOpenInquiry }: HeroProps) {
             />
 
             <div className="relative z-10 w-full h-full">
-              <InteractiveLaptop3D />
+              <DeferredLaptopPreview />
             </div>
           </div>
         </div>

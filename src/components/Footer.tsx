@@ -11,10 +11,9 @@ import { PGLogo } from './PGLogo';
 
 interface FooterProps {
   onOpenInquiry: (context?: string, defaultService?: ServiceCategory) => void;
-  onCopyContact: (label: string, value: string) => void;
 }
 
-export function Footer({ onOpenInquiry, onCopyContact }: FooterProps) {
+export function Footer({ onOpenInquiry }: FooterProps) {
   return (
     <footer id="contact" className="bg-bg-surface text-white">
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-16">
@@ -66,7 +65,7 @@ export function Footer({ onOpenInquiry, onCopyContact }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="w-9 h-9 rounded-lg bg-bg-base border border-border-subtle hover:border-accent-bright text-text-muted hover:text-white flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-lg bg-bg-base border border-border-subtle hover:border-accent-bright text-text-muted hover:text-white flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright"
               >
                 <Linkedin className="w-4 h-4" aria-hidden="true" />
               </a>
@@ -75,7 +74,7 @@ export function Footer({ onOpenInquiry, onCopyContact }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="w-9 h-9 rounded-lg bg-bg-base border border-border-subtle hover:border-accent-bright text-text-muted hover:text-white flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-lg bg-bg-base border border-border-subtle hover:border-accent-bright text-text-muted hover:text-white flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright"
               >
                 <Github className="w-4 h-4" aria-hidden="true" />
               </a>
@@ -84,7 +83,7 @@ export function Footer({ onOpenInquiry, onCopyContact }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp direct chat"
-                className="w-9 h-9 rounded-lg bg-bg-base border border-border-subtle hover:border-accent-bright text-text-muted hover:text-white flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-lg bg-bg-base border border-border-subtle hover:border-accent-bright text-text-muted hover:text-white flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
               </a>
@@ -116,37 +115,33 @@ export function Footer({ onOpenInquiry, onCopyContact }: FooterProps) {
               Direct Contact
             </h3>
             <div className="flex flex-col gap-3">
-              <button
-                type="button"
-                onClick={() =>
-                  onCopyContact('Phone / WhatsApp', BRAND_INFO.phoneDisplay)
-                }
-                className="inline-flex items-center gap-2.5 text-left text-[14px] text-text-muted hover:text-white transition-colors cursor-pointer"
+              <a
+                href={BRAND_INFO.phoneHref}
+                className="inline-flex items-center gap-2.5 text-left text-[14px] text-text-muted hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright rounded-sm"
               >
                 <Phone
                   className="w-4 h-4 text-accent-bright shrink-0"
                   aria-hidden="true"
                 />
                 <span className="tabular-nums">{BRAND_INFO.phoneDisplay}</span>
-              </button>
+              </a>
 
-              <button
-                type="button"
-                onClick={() => onCopyContact('Email address', BRAND_INFO.email)}
-                className="inline-flex items-center gap-2.5 text-left text-[14px] text-text-muted hover:text-white transition-colors cursor-pointer"
+              <a
+                href={BRAND_INFO.emailHref}
+                className="inline-flex items-center gap-2.5 text-left text-[14px] text-text-muted hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright rounded-sm"
               >
                 <Mail
                   className="w-4 h-4 text-accent-bright shrink-0"
                   aria-hidden="true"
                 />
                 <span className="break-all">{BRAND_INFO.email}</span>
-              </button>
+              </a>
 
               <a
                 href={BRAND_INFO.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 text-[14px] text-text-muted hover:text-white transition-colors"
+                className="inline-flex items-center gap-2.5 text-[14px] text-text-muted hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright rounded-sm"
               >
                 <Linkedin
                   className="w-4 h-4 text-accent-bright shrink-0"
@@ -159,7 +154,7 @@ export function Footer({ onOpenInquiry, onCopyContact }: FooterProps) {
                 href={BRAND_INFO.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 text-[14px] text-text-muted hover:text-white transition-colors"
+                className="inline-flex items-center gap-2.5 text-[14px] text-text-muted hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright rounded-sm"
               >
                 <Github
                   className="w-4 h-4 text-accent-bright shrink-0"

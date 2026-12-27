@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, MessageCircle, Send, X } from 'lucide-react';
 import { BRAND_INFO, ServiceCategory, SERVICES } from '../data/agencyData';
 
@@ -49,6 +49,7 @@ export function InquiryModal({
     null
   );
   const [recentCount, setRecentCount] = useState(0);
+  const dialogContentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -61,13 +62,57 @@ export function InquiryModal({
 
   useEffect(() => {
     if (!isOpen) return;
+
+    const previousFocus =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const focusFrame = window.requestAnimationFrame(() => {
+      const initialFocus =
+        dialogContentRef.current?.querySelector<HTMLElement>('#client-name') ??
+        dialogContentRef.current?.querySelector<HTMLElement>(
+          'button, input, select, textarea, a[href]'
+        );
+      initialFocus?.focus();
+    });
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
+        return;
+      }
+
+      if (event.key !== 'Tab' || !dialogContentRef.current) return;
+
+      const focusableElements = Array.from(
+        dialogContentRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => element.getClientRects().length > 0);
+      if (focusableElements.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusableElements[0];
+      const last = focusableElements[focusableElements.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.cancelAnimationFrame(focusFrame);
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -140,6 +185,7 @@ export function InquiryModal({
       onClick={onClose}
     >
       <div
+        ref={dialogContentRef}
         className="bg-bg-surface text-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-border-strong flex flex-col gap-5 max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >

@@ -43,6 +43,7 @@ export function Header({ activeSection, onOpenInquiry }: HeaderProps) {
               <a
                 key={item.id}
                 href={item.href}
+                aria-current={isActive ? 'location' : undefined}
                 className={`text-[14px] font-medium pb-1 border-b-2 transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright rounded-sm ${
                   isActive
                     ? 'text-white border-accent'
@@ -97,7 +98,8 @@ export function Header({ activeSection, onOpenInquiry }: HeaderProps) {
                   key={item.id}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`text-[15px] font-semibold py-1 transition-colors ${
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`text-[15px] font-semibold py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright rounded-sm ${
                     isActive
                       ? 'text-accent-bright'
                       : 'text-white hover:text-accent-bright'
