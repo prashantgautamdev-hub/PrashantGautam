@@ -26,7 +26,7 @@ export function Header({ activeSection, onOpenInquiry }: HeaderProps) {
       <div className="max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between gap-8">
         {/* Zone 1: Minimalist PG monogram & single-line brand name */}
         <a
-          href="#home"
+          href="/"
           className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright rounded-lg shrink-0"
         >
           <PGLogo />

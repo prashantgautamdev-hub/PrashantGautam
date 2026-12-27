@@ -15,7 +15,7 @@ interface FooterProps {
 
 export function Footer({ onOpenInquiry }: FooterProps) {
   return (
-    <footer id="contact" className="bg-bg-surface text-white">
+    <footer className="bg-bg-surface text-white">
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-16">
         {/* Top Conversion Banner inside Footer */}
         <div

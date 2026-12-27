@@ -143,7 +143,7 @@ export function Hero({ onOpenInquiry }: HeroProps) {
             </button>
 
             <a
-              href="#services"
+              href="/services"
               className="inline-flex items-center justify-center gap-2 bg-bg-surface text-white border border-border-strong hover:border-accent-bright transition-colors duration-200 px-6 py-3.5 rounded-lg text-[14px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright"
             >
               <span>View Services</span>

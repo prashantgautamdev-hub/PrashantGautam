@@ -61,12 +61,12 @@ export const BRAND_INFO = {
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { id: 'home', label: 'Home', href: '#home' },
-  { id: 'services', label: 'Services', href: '#services' },
-  { id: 'projects', label: 'Projects', href: '#projects' },
-  { id: 'who-we-help', label: 'Who We Help', href: '#who-we-help' },
-  { id: 'process', label: 'Process', href: '#process' },
-  { id: 'contact', label: 'Contact', href: '#contact' },
+  { id: 'home', label: 'Home', href: '/' },
+  { id: 'services', label: 'Services', href: '/services' },
+  { id: 'projects', label: 'Projects', href: '/projects' },
+  { id: 'who-we-help', label: 'Who We Help', href: '/who-we-help' },
+  { id: 'process', label: 'Process', href: '/process' },
+  { id: 'contact', label: 'Contact', href: '/contact' },
 ];
 
 export const SERVICES: ServiceItem[] = [
