@@ -40,7 +40,10 @@ export function ServicesSection({ onOpenInquiry }: ServicesSectionProps) {
       className="bg-bg-base py-20 border-b border-border-subtle"
     >
       <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div
+          data-reveal
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4"
+        >
           <div className="flex flex-col gap-2 max-w-2xl">
             <span className="text-[13px] font-semibold uppercase tracking-wider text-accent-bright">
               What We Offer
@@ -55,10 +58,11 @@ export function ServicesSection({ onOpenInquiry }: ServicesSectionProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <div className="reveal-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {SERVICES.map((service) => (
             <article
               key={service.id}
+              data-reveal
               className="h-full bg-bg-surface border border-border-subtle hover:border-accent/60 rounded-2xl p-6 transition-all duration-200 flex flex-col justify-between gap-6"
             >
               <div className="flex flex-col gap-4">
@@ -111,7 +115,10 @@ export function ServicesSection({ onOpenInquiry }: ServicesSectionProps) {
           ))}
 
           {/* Balanced 6th card for custom inquiries */}
-          <article className="h-full bg-accent-soft/50 border border-accent/35 rounded-2xl p-6 flex flex-col justify-between gap-6">
+          <article
+            data-reveal
+            className="h-full bg-accent-soft/50 border border-accent/35 rounded-2xl p-6 flex flex-col justify-between gap-6"
+          >
             <div className="flex flex-col gap-3">
               <p className="text-[13px] font-semibold uppercase tracking-wider text-accent-bright">
                 Not Sure Where to Start?

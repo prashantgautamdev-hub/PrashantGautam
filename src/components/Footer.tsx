@@ -18,7 +18,10 @@ export function Footer({ onOpenInquiry }: FooterProps) {
     <footer id="contact" className="bg-bg-surface text-white">
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-16">
         {/* Top Conversion Banner inside Footer */}
-        <div className="pb-12 mb-12 border-b border-border-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div
+          data-reveal
+          className="pb-12 mb-12 border-b border-border-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-8"
+        >
           <div className="flex flex-col gap-2 max-w-xl">
             <p className="text-[13px] font-semibold uppercase tracking-wider text-accent-bright">
               Ready to Get More Customers?

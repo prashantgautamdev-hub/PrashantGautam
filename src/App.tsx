@@ -42,6 +42,42 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const elements = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-reveal]')
+    );
+    if (elements.length === 0) return;
+
+    const revealAll = () => {
+      elements.forEach((element) => {
+        element.dataset.revealed = 'true';
+      });
+    };
+
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    ) {
+      revealAll();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.target instanceof HTMLElement) {
+            entry.target.dataset.revealed = 'true';
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -32px 0px', threshold: 0.12 }
+    );
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
   const handleOpenInquiry = useCallback(
     (context = 'New Project Inquiry', defaultService?: ServiceCategory) => {
       setInquiryContext(context);

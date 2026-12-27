@@ -117,7 +117,7 @@ export function Hero({ onOpenInquiry }: HeroProps) {
 
       <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 relative z-10">
         {/* Left Column */}
-        <div className="lg:col-span-6 flex flex-col gap-5">
+        <div data-reveal className="lg:col-span-6 flex flex-col gap-5">
           <p className="text-[13px] font-semibold tracking-wider text-accent-bright uppercase">
             {BRAND_INFO.badge}
           </p>
@@ -170,7 +170,7 @@ export function Hero({ onOpenInquiry }: HeroProps) {
         </div>
 
         {/* Right Column: Interactive 3D Rotatable PG Laptop */}
-        <div className="lg:col-span-6 flex justify-center">
+        <div data-reveal className="lg:col-span-6 flex justify-center">
           <div className="relative w-full max-w-2xl rounded-2xl overflow-hidden border border-border-subtle bg-bg-base aspect-[16/10] shadow-2xl shadow-accent/15">
             {/* Matching deep matte black studio surface + subtle neon red glow */}
             <div

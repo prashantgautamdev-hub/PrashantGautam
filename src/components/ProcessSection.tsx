@@ -38,7 +38,7 @@ export function ProcessSection({ onOpenInquiry }: ProcessSectionProps) {
       <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-20">
         {/* Why Choose Me */}
         <div className="flex flex-col gap-10">
-          <div className="flex flex-col gap-2 max-w-2xl">
+          <div data-reveal className="flex flex-col gap-2 max-w-2xl">
             <span className="text-[13px] font-semibold uppercase tracking-wider text-accent-bright">
               Why Choose Me
             </span>
@@ -47,9 +47,9 @@ export function ProcessSection({ onOpenInquiry }: ProcessSectionProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border-subtle rounded-2xl bg-bg-surface divide-y sm:divide-y-0 sm:divide-x divide-border-subtle overflow-hidden">
+          <div className="reveal-stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border-subtle rounded-2xl bg-bg-surface divide-y sm:divide-y-0 sm:divide-x divide-border-subtle overflow-hidden">
             {WHY_CHOOSE_ME.map((item) => (
-              <div key={item.id} className="p-6 flex flex-col gap-3.5">
+              <div data-reveal key={item.id} className="p-6 flex flex-col gap-3.5">
                 <div className="w-10 h-10 rounded-lg bg-accent-soft border border-accent/25 text-accent-bright flex items-center justify-center shrink-0">
                   <WhyIcon type={item.icon} />
                 </div>
@@ -69,7 +69,7 @@ export function ProcessSection({ onOpenInquiry }: ProcessSectionProps) {
         {/* 3-Step Process */}
         <div className="flex flex-col gap-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="flex flex-col gap-2 max-w-2xl">
+            <div data-reveal className="flex flex-col gap-2 max-w-2xl">
               <span className="text-[13px] font-semibold uppercase tracking-wider text-accent-bright">
                 3-Step Process
               </span>
@@ -88,10 +88,11 @@ export function ProcessSection({ onOpenInquiry }: ProcessSectionProps) {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div className="reveal-stagger grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {PROCESS_STEPS.map((step) => (
               <article
                 key={step.number}
+                data-reveal
                 className="h-full bg-bg-surface border border-border-subtle rounded-2xl p-6 flex flex-col gap-4"
               >
                 <span className="font-mono text-[28px] leading-none font-medium text-accent-bright tabular-nums">

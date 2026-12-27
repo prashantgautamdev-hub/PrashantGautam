@@ -29,7 +29,10 @@ export function AudienceSection() {
       className="bg-bg-surface py-20 border-b border-border-subtle"
     >
       <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-12">
-        <div className="text-center flex flex-col items-center gap-2 max-w-2xl mx-auto">
+        <div
+          data-reveal
+          className="text-center flex flex-col items-center gap-2 max-w-2xl mx-auto"
+        >
           <span className="text-[13px] font-semibold uppercase tracking-wider text-accent-bright">
             Who I Help
           </span>
@@ -42,10 +45,11 @@ export function AudienceSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">
+        <div className="reveal-stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">
           {TARGET_AUDIENCE.map((item) => (
             <article
               key={item.id}
+              data-reveal
               className="h-full bg-bg-base border border-border-subtle hover:border-accent/55 rounded-2xl p-5 flex flex-col gap-4 transition-colors duration-200"
             >
               <div className="w-10 h-10 rounded-lg bg-accent-soft border border-accent/25 text-accent-bright flex items-center justify-center shrink-0">
