@@ -3,6 +3,7 @@ import { NAV_ITEMS, ServiceCategory } from './data/agencyData';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
+import { ProjectsSection } from './components/ProjectsSection';
 import { AudienceSection } from './components/AudienceSection';
 import { ProcessSection } from './components/ProcessSection';
 import { Footer } from './components/Footer';
@@ -105,6 +106,7 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <Hero onOpenInquiry={handleOpenInquiry} />
         <ServicesSection onOpenInquiry={handleOpenInquiry} />
+        <ProjectsSection onOpenInquiry={handleOpenInquiry} />
         <AudienceSection />
         <ProcessSection onOpenInquiry={handleOpenInquiry} />
       </main>
