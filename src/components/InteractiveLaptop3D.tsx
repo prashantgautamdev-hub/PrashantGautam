@@ -19,7 +19,7 @@ const _pointerNdc = new THREE.Vector2();
 
 const LAPTOP_ANCHOR_X = 0;
 const LAPTOP_ANCHOR_Y = -0.05;
-const BASE_LAPTOP_SCALE = 0.96;
+const BASE_LAPTOP_SCALE = 0.82;
 const DEFAULT_ZOOM = 1.0;
 const MIN_ZOOM = 0.78;
 const MAX_ZOOM = 1.28;
@@ -89,8 +89,8 @@ export function InteractiveLaptop3D() {
     scene.environment = envTarget.texture;
     pmremGenerator.dispose();
 
-    // Studio lighting rig with subtle neon red rim glow
-    const hemiLight = new THREE.HemisphereLight('#FFE6E8', '#101010', 0.95);
+    // Soft neutral studio lighting with a restrained red rim.
+    const hemiLight = new THREE.HemisphereLight('#FFF0F0', '#282020', 0.95);
     scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight('#FFF6F0', 1.9);
@@ -116,11 +116,11 @@ export function InteractiveLaptop3D() {
     scene.add(fillLight);
 
     // Signature neon red rim & backlight
-    const redRim = new THREE.DirectionalLight('#FF1E2D', 1.8);
+    const redRim = new THREE.DirectionalLight('#F20D1A', 1.8);
     redRim.position.set(-2.4, 2.6, -4.6);
     scene.add(redRim);
 
-    const redGlowPoint = new THREE.PointLight('#E50914', 4.2, 9, 2);
+    const redGlowPoint = new THREE.PointLight('#F20D1A', 3.2, 9, 2);
     redGlowPoint.position.set(1.4, -0.7, -1.2);
     scene.add(redGlowPoint);
 
@@ -529,7 +529,7 @@ export function InteractiveLaptop3D() {
             resetActionRef.current?.();
           }}
           aria-label="Reset laptop view"
-          className="absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bg-surface/95 border border-border-subtle text-[11px] font-medium text-text-muted hover:text-white hover:border-accent-bright transition-colors cursor-pointer whitespace-nowrap"
+          className="absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bg-surface/95 border border-border-subtle text-[11px] font-medium text-text-muted hover:text-accent hover:border-accent-bright transition-colors cursor-pointer whitespace-nowrap"
         >
           <RotateCcw className="w-3 h-3 text-accent-bright" aria-hidden="true" />
           <span>Reset view</span>

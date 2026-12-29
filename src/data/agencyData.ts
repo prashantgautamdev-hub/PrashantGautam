@@ -200,12 +200,12 @@ export const WHY_CHOOSE_ME: WhyChooseItem[] = [
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '01',
-    title: 'Call / WhatsApp Chat',
-    description: 'Understand your business goals and requirements.',
+    title: 'Discover & Plan',
+    description: 'Start with a call or WhatsApp chat to understand your business goals and requirements.',
   },
   {
     number: '02',
-    title: 'Design & Build',
+    title: 'Design & Develop',
     description: 'Create a fast, clean, and modern website/system.',
   },
   {

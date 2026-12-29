@@ -38,7 +38,7 @@ export function createScreenTexture(maxAnisotropy: number): THREE.CanvasTexture 
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle top-right neon red ambient glow
+    // Subtle top-right red studio glow
     const glow = ctx.createRadialGradient(
       width * 0.68,
       height * 0.16,
@@ -47,9 +47,9 @@ export function createScreenTexture(maxAnisotropy: number): THREE.CanvasTexture 
       height * 0.16,
       540
     );
-    glow.addColorStop(0, 'rgba(229, 9, 20, 0.28)');
-    glow.addColorStop(0.55, 'rgba(255, 30, 45, 0.08)');
-    glow.addColorStop(1, 'rgba(229, 9, 20, 0)');
+    glow.addColorStop(0, 'rgba(242, 13, 26, 0.32)');
+    glow.addColorStop(0.55, 'rgba(255, 38, 50, 0.1)');
+    glow.addColorStop(1, 'rgba(242, 13, 26, 0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, width, height);
 
@@ -66,7 +66,7 @@ export function createScreenTexture(maxAnisotropy: number): THREE.CanvasTexture 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#FFFFFF';
     ctx.fillText('P', 84, 67);
-    ctx.fillStyle = '#E50914';
+    ctx.fillStyle = '#F20D1A';
     ctx.fillText('G', 96, 67);
 
     ctx.fillStyle = '#FFFFFF';
@@ -86,8 +86,8 @@ export function createScreenTexture(maxAnisotropy: number): THREE.CanvasTexture 
 
     // Top-right CTA button
     const ctaGrad = ctx.createLinearGradient(width - 214, 46, width - 76, 86);
-    ctaGrad.addColorStop(0, '#FF1E2D');
-    ctaGrad.addColorStop(1, '#E50914');
+    ctaGrad.addColorStop(0, '#FF2632');
+    ctaGrad.addColorStop(1, '#F20D1A');
     drawRoundedRect(ctx, width - 214, 45, 138, 42, 21);
     ctx.fillStyle = ctaGrad;
     ctx.fill();
@@ -101,7 +101,7 @@ export function createScreenTexture(maxAnisotropy: number): THREE.CanvasTexture 
     ctx.fillRect(76, 108, width - 152, 1.5);
 
     // Center hero kicker
-    ctx.fillStyle = '#FF1E2D';
+    ctx.fillStyle = '#F20D1A';
     ctx.font = '700 18px "Plus Jakarta Sans", Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('DIGITAL GROWTH PARTNER', width / 2, 224);
@@ -109,7 +109,7 @@ export function createScreenTexture(maxAnisotropy: number): THREE.CanvasTexture 
     // Center headline
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '800 66px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.fillText('Helping Local Businesses', width / 2, 298);
+    ctx.fillText('Building Digital', width / 2, 298);
     const titleGrad = ctx.createLinearGradient(
       width * 0.25,
       360,
@@ -117,10 +117,10 @@ export function createScreenTexture(maxAnisotropy: number): THREE.CanvasTexture 
       390
     );
     titleGrad.addColorStop(0, '#FFFFFF');
-    titleGrad.addColorStop(0.5, '#FF6870');
-    titleGrad.addColorStop(1, '#E50914');
+    titleGrad.addColorStop(0.5, '#FF6A72');
+    titleGrad.addColorStop(1, '#F20D1A');
     ctx.fillStyle = titleGrad;
-    ctx.fillText('Grow Online.', width / 2, 376);
+    ctx.fillText('Experiences That Grow.', width / 2, 376);
 
     // Subtext
     ctx.fillStyle = '#A0A0A0';
@@ -138,8 +138,8 @@ export function createScreenTexture(maxAnisotropy: number): THREE.CanvasTexture 
       width / 2 + 126,
       538
     );
-    btnGrad.addColorStop(0, '#FF1E2D');
-    btnGrad.addColorStop(1, '#E50914');
+    btnGrad.addColorStop(0, '#FF2632');
+    btnGrad.addColorStop(1, '#F20D1A');
     drawRoundedRect(ctx, width / 2 - 126, 484, 252, 54, 27);
     ctx.fillStyle = btnGrad;
     ctx.fill();
@@ -147,22 +147,22 @@ export function createScreenTexture(maxAnisotropy: number): THREE.CanvasTexture 
     ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
     ctx.fillText('Start Your Project', width / 2, 512);
 
-    // Bottom red wave showcase panel
+    // Bottom abstract growth showcase panel
     ctx.save();
     drawRoundedRect(ctx, 84, 590, width - 168, 178, 18);
     ctx.clip();
 
     const waveBg = ctx.createLinearGradient(84, 590, width - 84, 768);
-    waveBg.addColorStop(0, '#14090A');
-    waveBg.addColorStop(0.5, '#2E090C');
-    waveBg.addColorStop(1, '#0F0F0F');
+    waveBg.addColorStop(0, '#241012');
+    waveBg.addColorStop(0.5, '#501419');
+    waveBg.addColorStop(1, '#101116');
     ctx.fillStyle = waveBg;
     ctx.fillRect(84, 590, width - 168, 178);
 
     // Layered growth curve waves
     const waves = [
-      { color: 'rgba(229, 9, 20, 0.55)', offset: 14, amp: 44, freq: 0.0044 },
-      { color: 'rgba(255, 30, 45, 0.42)', offset: 34, amp: 32, freq: 0.0058 },
+      { color: 'rgba(242, 13, 26, 0.55)', offset: 14, amp: 44, freq: 0.0044 },
+      { color: 'rgba(255, 38, 50, 0.42)', offset: 34, amp: 32, freq: 0.0058 },
       { color: 'rgba(255, 255, 255, 0.12)', offset: 54, amp: 24, freq: 0.007 },
     ];
     waves.forEach((w) => {
@@ -184,7 +184,7 @@ export function createScreenTexture(maxAnisotropy: number): THREE.CanvasTexture 
     });
 
     // Crisp red rising line
-    ctx.strokeStyle = 'rgba(255, 110, 120, 0.85)';
+    ctx.strokeStyle = 'rgba(255, 38, 50, 0.85)';
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     for (let x = 84; x <= width - 84; x += 12) {
@@ -199,7 +199,7 @@ export function createScreenTexture(maxAnisotropy: number): THREE.CanvasTexture 
 
     // Soft glass border on showcase frame
     drawRoundedRect(ctx, 84, 590, width - 168, 178, 18);
-    ctx.strokeStyle = 'rgba(229, 9, 20, 0.35)';
+    ctx.strokeStyle = 'rgba(255, 38, 50, 0.4)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
   }
@@ -277,7 +277,7 @@ export function createKeyboardTexture(
         const kw = units * unitW;
         // Subtle red backlight halo around key edge
         drawRoundedRect(eCtx, curX - 1.5, curY - 1.5, kw + 3, row.h + 3, 7);
-        eCtx.fillStyle = 'rgba(229, 9, 20, 0.32)';
+        eCtx.fillStyle = 'rgba(242, 13, 26, 0.32)';
         eCtx.fill();
 
         // Dark matte carbon keycap body
@@ -288,7 +288,7 @@ export function createKeyboardTexture(
         ctx.fillStyle = keyGrad;
         ctx.fill();
 
-        ctx.strokeStyle = 'rgba(255, 45, 58, 0.22)';
+        ctx.strokeStyle = 'rgba(255, 38, 50, 0.22)';
         ctx.lineWidth = 1;
         ctx.stroke();
 
@@ -359,11 +359,11 @@ export function createLidLogoTexture(maxAnisotropy: number): THREE.CanvasTexture
     const cx = size / 2;
     const cy = size / 2 - 14;
 
-    // Minimalist rounded square emblem outline in red/white
+    // Minimalist rounded square monogram emblem
     drawRoundedRect(ctx, cx - 76, cy - 76, 152, 152, 34);
     ctx.fillStyle = 'rgba(20, 20, 20, 0.85)';
     ctx.fill();
-    ctx.strokeStyle = '#E50914';
+    ctx.strokeStyle = '#F20D1A';
     ctx.lineWidth = 5;
     ctx.stroke();
 
@@ -373,11 +373,11 @@ export function createLidLogoTexture(maxAnisotropy: number): THREE.CanvasTexture
     ctx.textAlign = 'center';
     ctx.fillStyle = '#FFFFFF';
     ctx.fillText('P', cx - 26, cy + 4);
-    ctx.fillStyle = '#FF1E2D';
+    ctx.fillStyle = '#F20D1A';
     ctx.fillText('G', cx + 28, cy + 4);
 
     // Subtle red underline bar
-    ctx.fillStyle = '#FF1E2D';
+    ctx.fillStyle = '#F20D1A';
     ctx.fillRect(cx - 48, cy + 52, 34, 5);
 
     ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
@@ -408,7 +408,7 @@ export function createGroundShadowTexture(): THREE.CanvasTexture {
       size / 2,
       size * 0.48
     );
-    grad.addColorStop(0, 'rgba(229, 9, 20, 0.34)');
+    grad.addColorStop(0, 'rgba(242, 13, 26, 0.34)');
     grad.addColorStop(0.45, 'rgba(90, 8, 14, 0.22)');
     grad.addColorStop(0.75, 'rgba(10, 10, 10, 0.12)');
     grad.addColorStop(1, 'rgba(10, 10, 10, 0)');
