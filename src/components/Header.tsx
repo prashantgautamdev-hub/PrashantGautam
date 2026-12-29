@@ -3,6 +3,15 @@ import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS, ServiceCategory } from '../data/agencyData';
 import { PGLogo } from './PGLogo';
 
+const HOME_NAV_ITEMS = [
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'projects', label: 'Projects', href: '#projects' },
+  { id: 'research', label: 'Research', href: '#research' },
+  { id: 'skills', label: 'Skills', href: '#skills' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
+];
+
 interface HeaderProps {
   activeSection: string;
   onOpenInquiry: (context?: string, defaultService?: ServiceCategory) => void;
@@ -10,6 +19,26 @@ interface HeaderProps {
 
 export function Header({ activeSection, onOpenInquiry }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navItems = activeSection === 'home' ? HOME_NAV_ITEMS : NAV_ITEMS;
+  const [currentAnchor, setCurrentAnchor] = useState('home');
+
+  useEffect(() => {
+    if (activeSection !== 'home' || !('IntersectionObserver' in window)) return;
+    const sections = HOME_NAV_ITEMS
+      .map((item) => document.getElementById(item.id))
+      .filter((section): section is HTMLElement => section !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setCurrentAnchor(visible.target.id);
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.1, 0.35] }
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [activeSection]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -22,8 +51,8 @@ export function Header({ activeSection, onOpenInquiry }: HeaderProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-bg-base/95 backdrop-blur-sm border-b border-border-subtle">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between gap-8">
+    <header className={`sticky top-0 z-40 bg-bg-base/95 backdrop-blur-sm border-b border-border-subtle ${activeSection === 'home' ? 'cinematic-header' : ''}`}>
+      <div className={`max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between gap-8 ${activeSection === 'home' ? 'cinematic-header-inner' : ''}`}>
         {/* Zone 1: Minimalist PG monogram & single-line brand name */}
         <a
           href="/"
@@ -37,8 +66,10 @@ export function Header({ activeSection, onOpenInquiry }: HeaderProps) {
           aria-label="Primary Navigation"
           className="hidden lg:flex items-center gap-7"
         >
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
+          {navItems.map((item) => {
+            const isActive = activeSection === 'home'
+              ? currentAnchor === item.id
+              : activeSection === item.id;
             return (
               <a
                 key={item.id}
@@ -91,8 +122,10 @@ export function Header({ activeSection, onOpenInquiry }: HeaderProps) {
             aria-label="Mobile Navigation"
             className="flex flex-col gap-4 max-w-7xl mx-auto"
           >
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
+            {navItems.map((item) => {
+              const isActive = activeSection === 'home'
+                ? currentAnchor === item.id
+                : activeSection === item.id;
               return (
                 <a
                   key={item.id}

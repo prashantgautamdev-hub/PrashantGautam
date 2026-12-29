@@ -68,11 +68,11 @@ export function buildLaptopModel(maxAnisotropy: number): LaptopBuild {
 
   const trimAccentMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: new THREE.Color('#E50914'),
+      color: new THREE.Color('#C7CCD2'),
       metalness: 0.7,
       roughness: 0.26,
-      emissive: new THREE.Color('#E50914'),
-      emissiveIntensity: 0.42,
+      emissive: new THREE.Color('#B9C1CB'),
+      emissiveIntensity: 0.12,
     })
   );
 
@@ -127,7 +127,7 @@ export function buildLaptopModel(maxAnisotropy: number): LaptopBuild {
   const keyboardMat = trackMat(
     new THREE.MeshStandardMaterial({
       map: keyboardTex.colorMap,
-      emissive: new THREE.Color('#FF1E2D'),
+      emissive: new THREE.Color('#D4D9E0'),
       emissiveMap: keyboardTex.emissiveMap,
       emissiveIntensity: 0.78,
       roughness: 0.62,
@@ -151,7 +151,7 @@ export function buildLaptopModel(maxAnisotropy: number): LaptopBuild {
 
   const screenGlassOverlayMat = trackMat(
     new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#FF8088'),
+      color: new THREE.Color('#DCE3EA'),
       transparent: true,
       opacity: 0.04,
       roughness: 0.06,

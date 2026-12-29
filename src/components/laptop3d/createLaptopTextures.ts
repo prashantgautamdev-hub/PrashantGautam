@@ -30,178 +30,140 @@ export function createScreenTexture(maxAnisotropy: number): THREE.CanvasTexture 
   const ctx = canvas.getContext('2d');
 
   if (ctx) {
-    // Deep matte black & carbon screen background
-    const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-    bgGrad.addColorStop(0, '#0A0A0A');
-    bgGrad.addColorStop(0.55, '#111111');
-    bgGrad.addColorStop(1, '#1A0809');
-    ctx.fillStyle = bgGrad;
+    ctx.fillStyle = '#090b0e';
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle top-right neon red ambient glow
-    const glow = ctx.createRadialGradient(
-      width * 0.68,
-      height * 0.16,
-      40,
-      width * 0.68,
-      height * 0.16,
-      540
-    );
-    glow.addColorStop(0, 'rgba(229, 9, 20, 0.28)');
-    glow.addColorStop(0.55, 'rgba(255, 30, 45, 0.08)');
-    glow.addColorStop(1, 'rgba(229, 9, 20, 0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, width, height);
+    const text = (value: string, x: number, y: number, size: number, color = '#d5d9de', font = '400') => {
+      ctx.font = `${font} ${size}px "Spline Sans Mono", monospace`;
+      ctx.fillStyle = color;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(value, x, y);
+    };
 
-    // Top navigation bar with PG monogram mark
-    drawRoundedRect(ctx, 76, 46, 40, 40, 9);
-    ctx.fillStyle = '#141414';
+    ctx.fillStyle = '#101317';
+    ctx.fillRect(0, 0, width, 54);
+    ctx.fillStyle = '#858b93';
+    ctx.beginPath();
+    ctx.arc(32, 27, 5, 0, Math.PI * 2);
+    ctx.arc(51, 27, 5, 0, Math.PI * 2);
+    ctx.arc(70, 27, 5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#2A2A2A';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
+    text('PRASHANT / AI LAB', 105, 27, 14, '#e1e4e8', '600');
+    text('workspace   /   notebook-01', 935, 27, 12, '#89919a');
+    ctx.fillStyle = '#252b32';
+    ctx.fillRect(0, 54, width, 1);
 
-    ctx.font = '800 18px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillText('P', 84, 67);
-    ctx.fillStyle = '#E50914';
-    ctx.fillText('G', 96, 67);
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '700 20px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.fillText('Prashant Gautam', 128, 67);
-
-    // Nav links
-    ctx.fillStyle = '#A0A0A0';
-    ctx.font = '500 16px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.textAlign = 'right';
-    const navLinks = ['Services', 'Who We Help', 'Process', 'Contact'];
-    let navX = width - 252;
-    for (let i = navLinks.length - 1; i >= 0; i--) {
-      ctx.fillText(navLinks[i], navX, 67);
-      navX -= 124;
-    }
-
-    // Top-right CTA button
-    const ctaGrad = ctx.createLinearGradient(width - 214, 46, width - 76, 86);
-    ctaGrad.addColorStop(0, '#FF1E2D');
-    ctaGrad.addColorStop(1, '#E50914');
-    drawRoundedRect(ctx, width - 214, 45, 138, 42, 21);
-    ctx.fillStyle = ctaGrad;
-    ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '600 14px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Start Project', width - 145, 67);
-
-    // Thin hairline divider
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-    ctx.fillRect(76, 108, width - 152, 1.5);
-
-    // Center hero kicker
-    ctx.fillStyle = '#FF1E2D';
-    ctx.font = '700 18px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('DIGITAL GROWTH PARTNER', width / 2, 224);
-
-    // Center headline
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 66px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.fillText('Helping Local Businesses', width / 2, 298);
-    const titleGrad = ctx.createLinearGradient(
-      width * 0.25,
-      360,
-      width * 0.75,
-      390
-    );
-    titleGrad.addColorStop(0, '#FFFFFF');
-    titleGrad.addColorStop(0.5, '#FF6870');
-    titleGrad.addColorStop(1, '#E50914');
-    ctx.fillStyle = titleGrad;
-    ctx.fillText('Grow Online.', width / 2, 376);
-
-    // Subtext
-    ctx.fillStyle = '#A0A0A0';
-    ctx.font = '400 20px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.fillText(
-      'Fast, modern websites, Google Maps ranking & WhatsApp growth systems.',
-      width / 2,
-      440
-    );
-
-    // Center CTA button
-    const btnGrad = ctx.createLinearGradient(
-      width / 2 - 126,
-      484,
-      width / 2 + 126,
-      538
-    );
-    btnGrad.addColorStop(0, '#FF1E2D');
-    btnGrad.addColorStop(1, '#E50914');
-    drawRoundedRect(ctx, width / 2 - 126, 484, 252, 54, 27);
-    ctx.fillStyle = btnGrad;
-    ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.fillText('Start Your Project', width / 2, 512);
-
-    // Bottom red wave showcase panel
-    ctx.save();
-    drawRoundedRect(ctx, 84, 590, width - 168, 178, 18);
-    ctx.clip();
-
-    const waveBg = ctx.createLinearGradient(84, 590, width - 84, 768);
-    waveBg.addColorStop(0, '#14090A');
-    waveBg.addColorStop(0.5, '#2E090C');
-    waveBg.addColorStop(1, '#0F0F0F');
-    ctx.fillStyle = waveBg;
-    ctx.fillRect(84, 590, width - 168, 178);
-
-    // Layered growth curve waves
-    const waves = [
-      { color: 'rgba(229, 9, 20, 0.55)', offset: 14, amp: 44, freq: 0.0044 },
-      { color: 'rgba(255, 30, 45, 0.42)', offset: 34, amp: 32, freq: 0.0058 },
-      { color: 'rgba(255, 255, 255, 0.12)', offset: 54, amp: 24, freq: 0.007 },
-    ];
-    waves.forEach((w) => {
-      ctx.beginPath();
-      ctx.moveTo(84, 768);
-      for (let x = 84; x <= width - 84; x += 12) {
-        const progress = (x - 84) / (width - 168);
-        const y =
-          724 -
-          progress * 90 +
-          w.offset +
-          Math.sin(x * w.freq + w.offset * 0.08) * w.amp * 0.45;
-        ctx.lineTo(x, y);
-      }
-      ctx.lineTo(width - 84, 768);
-      ctx.closePath();
-      ctx.fillStyle = w.color;
-      ctx.fill();
+    ctx.fillStyle = '#0d1013';
+    ctx.fillRect(0, 55, 74, height - 55);
+    ctx.fillStyle = '#b7c1cc';
+    ctx.fillRect(0, 92, 2, 32);
+    ['⌂', '⌘', '◉', '◇', '＋'].forEach((icon, index) => {
+      text(icon, 28, 108 + index * 58, 18, index === 1 ? '#e1e5e9' : '#69717b');
     });
 
-    // Crisp red rising line
-    ctx.strokeStyle = 'rgba(255, 110, 120, 0.85)';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    for (let x = 84; x <= width - 84; x += 12) {
-      const progress = (x - 84) / (width - 168);
-      const y = 720 - progress * 88 + Math.sin(x * 0.0045) * 18;
-      if (x === 84) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
+    const editor = { x: 92, y: 82, w: 690, h: 656 };
+    drawRoundedRect(ctx, editor.x, editor.y, editor.w, editor.h, 10);
+    ctx.fillStyle = '#0d1014';
+    ctx.fill();
+    ctx.strokeStyle = '#252b31';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.fillStyle = '#14181d';
+    ctx.fillRect(editor.x, editor.y, editor.w, 42);
+    text('model_experiment.py', editor.x + 20, editor.y + 21, 12, '#c6ccd3');
+    text('main.py', editor.x + 197, editor.y + 21, 11, '#747d87');
+    ctx.fillStyle = '#242a31';
+    ctx.fillRect(editor.x, editor.y + 42, editor.w, 1);
+
+    const code = [
+      ['01', '#95a0ab', 'import', '#d2d8de', ' torch'],
+      ['02', '#95a0ab', 'from', '#d2d8de', ' sklearn.model_selection'],
+      ['03', '#78828d', ''],
+      ['04', '#d2d8de', 'class', '#a8bdcf', ' LearningModel:'],
+      ['05', '#78828d', '    # explore patterns, learn from data'],
+      ['06', '#d2d8de', '    def', '#a8bdcf', ' __init__(self, features):'],
+      ['07', '#d2d8de', '        self.features = features'],
+      ['08', '#78828d', ''],
+      ['09', '#d2d8de', '    def', '#a8bdcf', ' train(self, samples):'],
+      ['10', '#d2d8de', '        model = torch.nn.Sequential('],
+      ['11', '#d2d8de', '            torch.nn.Linear(64, 32),'],
+      ['12', '#d2d8de', '            torch.nn.ReLU(),'],
+      ['13', '#d2d8de', '            torch.nn.Linear(32, 1)'],
+      ['14', '#d2d8de', '        )'],
+      ['15', '#78828d', ''],
+      ['16', '#d2d8de', '        return', '#b9c9b4', ' model.fit(samples)'],
+      ['17', '#78828d', ''],
+      ['18', '#8795a3', '>>> experiment.run(epochs=100)'],
+    ];
+    code.forEach((line, index) => {
+      const y = editor.y + 78 + index * 29;
+      text(line[0], editor.x + 19, y, 11, '#505862');
+      text(line[2], editor.x + 64, y, 13, line[1]);
+      if (line[4]) text(line[4], editor.x + 64 + ctx.measureText(line[2]).width, y, 13, line[3]);
+    });
+    ctx.fillStyle = 'rgba(188, 202, 215, .035)';
+    ctx.fillRect(editor.x + 54, editor.y + 77 + 15 * 29, editor.w - 75, 28);
+    ctx.fillStyle = '#aeb7c0';
+    ctx.fillRect(editor.x + 401, editor.y + 77 + 15 * 29, 2, 18);
+
+    const panel = { x: 806, y: 82, w: 386, h: 278 };
+    drawRoundedRect(ctx, panel.x, panel.y, panel.w, panel.h, 10);
+    ctx.fillStyle = '#0d1014';
+    ctx.fill();
+    ctx.strokeStyle = '#252b31';
+    ctx.stroke();
+    text('MODEL / TRAINING SIGNAL', panel.x + 20, panel.y + 26, 11, '#9ca5ae', '600');
+    text('validation loss', panel.x + 20, panel.y + 60, 11, '#727c86');
+    text('0.084', panel.x + panel.w - 75, panel.y + 60, 14, '#e1e4e7');
+    ctx.strokeStyle = '#353c44';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 4; i++) {
+      const y = panel.y + 106 + i * 36;
+      ctx.beginPath();
+      ctx.moveTo(panel.x + 22, y);
+      ctx.lineTo(panel.x + panel.w - 18, y);
+      ctx.stroke();
     }
+    ctx.beginPath();
+    ctx.moveTo(panel.x + 25, panel.y + 229);
+    [[55, 205], [93, 191], [130, 195], [168, 157], [207, 165], [245, 127], [282, 137], [328, 102]].forEach(([x, y]) => ctx.lineTo(panel.x + x, panel.y + y));
+    ctx.strokeStyle = '#c4ccd4';
+    ctx.lineWidth = 3;
     ctx.stroke();
+    text('EPOCH 01', panel.x + 20, panel.y + 257, 9, '#717982');
+    text('EPOCH 100', panel.x + panel.w - 98, panel.y + 257, 9, '#717982');
 
-    ctx.restore();
-
-    // Soft glass border on showcase frame
-    drawRoundedRect(ctx, 84, 590, width - 168, 178, 18);
-    ctx.strokeStyle = 'rgba(229, 9, 20, 0.35)';
+    const insight = { x: 806, y: 378, w: 386, h: 360 };
+    drawRoundedRect(ctx, insight.x, insight.y, insight.w, insight.h, 10);
+    ctx.fillStyle = '#0d1014';
+    ctx.fill();
+    ctx.strokeStyle = '#252b31';
+    ctx.stroke();
+    text('EXPLORATION / EMBEDDINGS', insight.x + 20, insight.y + 28, 11, '#9ca5ae', '600');
+    text('feature space', insight.x + 20, insight.y + 60, 11, '#727c86');
+    const nodes = [
+      [55, 143], [55, 220], [55, 292], [153, 125], [153, 184],
+      [153, 248], [153, 310], [264, 170], [264, 255], [330, 212],
+    ];
+    const links = [[0,3],[0,4],[1,3],[1,4],[1,5],[2,5],[2,6],[3,7],[4,7],[4,8],[5,7],[5,8],[6,8],[7,9],[8,9]];
+    ctx.strokeStyle = 'rgba(179, 193, 207, .24)';
     ctx.lineWidth = 1.5;
-    ctx.stroke();
+    links.forEach(([from, to]) => {
+      ctx.beginPath();
+      ctx.moveTo(insight.x + nodes[from][0], insight.y + nodes[from][1]);
+      ctx.lineTo(insight.x + nodes[to][0], insight.y + nodes[to][1]);
+      ctx.stroke();
+    });
+    nodes.forEach(([x, y], index) => {
+      ctx.beginPath();
+      ctx.arc(insight.x + x, insight.y + y, index === 9 ? 8 : 5, 0, Math.PI * 2);
+      ctx.fillStyle = index === 9 ? '#d9e0e7' : '#8593a0';
+      ctx.fill();
+    });
+    text('INPUT LAYER', insight.x + 20, insight.y + 335, 9, '#717982');
+    text('HIDDEN LAYERS', insight.x + 130, insight.y + 335, 9, '#717982');
+    text('OUTPUT', insight.x + 300, insight.y + 335, 9, '#717982');
   }
 
   const texture = new THREE.CanvasTexture(canvas);
@@ -288,12 +250,12 @@ export function createKeyboardTexture(
         ctx.fillStyle = keyGrad;
         ctx.fill();
 
-        ctx.strokeStyle = 'rgba(255, 45, 58, 0.22)';
+        ctx.strokeStyle = 'rgba(210, 220, 230, 0.15)';
         ctx.lineWidth = 1;
         ctx.stroke();
 
         // Tiny glowing legend dot/bar in key center
-        eCtx.fillStyle = '#FFD1D4';
+        eCtx.fillStyle = '#D5DDE5';
         const barW = Math.min(kw * 0.28, 12);
         eCtx.fillRect(
           curX + kw / 2 - barW / 2,
@@ -359,11 +321,11 @@ export function createLidLogoTexture(maxAnisotropy: number): THREE.CanvasTexture
     const cx = size / 2;
     const cy = size / 2 - 14;
 
-    // Minimalist rounded square emblem outline in red/white
+    // Minimalist rounded square emblem in a restrained monochrome finish.
     drawRoundedRect(ctx, cx - 76, cy - 76, 152, 152, 34);
     ctx.fillStyle = 'rgba(20, 20, 20, 0.85)';
     ctx.fill();
-    ctx.strokeStyle = '#E50914';
+    ctx.strokeStyle = '#BFC7D0';
     ctx.lineWidth = 5;
     ctx.stroke();
 
@@ -373,11 +335,11 @@ export function createLidLogoTexture(maxAnisotropy: number): THREE.CanvasTexture
     ctx.textAlign = 'center';
     ctx.fillStyle = '#FFFFFF';
     ctx.fillText('P', cx - 26, cy + 4);
-    ctx.fillStyle = '#FF1E2D';
+    ctx.fillStyle = '#BFC7D0';
     ctx.fillText('G', cx + 28, cy + 4);
 
-    // Subtle red underline bar
-    ctx.fillStyle = '#FF1E2D';
+    // Subtle silver underline bar
+    ctx.fillStyle = '#BFC7D0';
     ctx.fillRect(cx - 48, cy + 52, 34, 5);
 
     ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';

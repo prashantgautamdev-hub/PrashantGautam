@@ -89,11 +89,11 @@ export function InteractiveLaptop3D() {
     scene.environment = envTarget.texture;
     pmremGenerator.dispose();
 
-    // Studio lighting rig with subtle neon red rim glow
-    const hemiLight = new THREE.HemisphereLight('#FFE6E8', '#101010', 0.95);
+    // Soft monochrome studio lighting keeps the laptop metallic and dimensional.
+    const hemiLight = new THREE.HemisphereLight('#ECEFF2', '#101010', 0.95);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight('#FFF6F0', 1.9);
+    const keyLight = new THREE.DirectionalLight('#FFFFFF', 1.9);
     keyLight.position.set(3.8, 5.2, 4.6);
     keyLight.castShadow = !isSoftwareGl;
     if (!isSoftwareGl) {
@@ -115,14 +115,9 @@ export function InteractiveLaptop3D() {
     fillLight.position.set(-4.2, 2.2, 3.4);
     scene.add(fillLight);
 
-    // Signature neon red rim & backlight
-    const redRim = new THREE.DirectionalLight('#FF1E2D', 1.8);
-    redRim.position.set(-2.4, 2.6, -4.6);
-    scene.add(redRim);
-
-    const redGlowPoint = new THREE.PointLight('#E50914', 4.2, 9, 2);
-    redGlowPoint.position.set(1.4, -0.7, -1.2);
-    scene.add(redGlowPoint);
+    const rimLight = new THREE.DirectionalLight('#C6D0DD', 1.1);
+    rimLight.position.set(-2.4, 2.6, -4.6);
+    scene.add(rimLight);
 
     // Soft elongated specular studio softbox (GPU only)
     if (!isSoftwareGl) {

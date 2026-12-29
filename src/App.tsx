@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { NAV_ITEMS, ServiceCategory } from './data/agencyData';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { AudienceSection } from './components/AudienceSection';
@@ -9,12 +8,13 @@ import { ProcessSection } from './components/ProcessSection';
 import { ContactPage } from './components/ContactPage';
 import { Footer } from './components/Footer';
 import { InquiryModal } from './components/InquiryModal';
+import { CinematicHome } from './components/CinematicHome';
 
 const PAGE_METADATA: Record<string, { title: string; description: string }> = {
   home: {
-    title: 'Prashant Gautam — Digital Growth',
+    title: 'Prashant Gautam — AI/ML Student & Developer',
     description:
-      'Helping local businesses grow online with modern websites and digital growth systems by Prashant Gautam.',
+      'Prashant Gautam is an AI/ML student and developer building ideas through technology.',
   },
   services: {
     title: 'Services — Prashant Gautam',
@@ -144,9 +144,7 @@ export default function App() {
       />
 
       <main id="main-content" tabIndex={-1} className="flex-1">
-        {currentPage.id === 'home' && (
-          <Hero onOpenInquiry={handleOpenInquiry} />
-        )}
+        {currentPage.id === 'home' && <CinematicHome onOpenInquiry={handleOpenInquiry} />}
         {currentPage.id === 'services' && (
           <ServicesSection onOpenInquiry={handleOpenInquiry} />
         )}
@@ -162,9 +160,7 @@ export default function App() {
         )}
       </main>
 
-      <Footer
-        onOpenInquiry={handleOpenInquiry}
-      />
+      {currentPage.id !== 'home' && <Footer onOpenInquiry={handleOpenInquiry} />}
 
       <InquiryModal
         isOpen={inquiryOpen}
