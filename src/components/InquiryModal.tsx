@@ -178,7 +178,7 @@ export function InquiryModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+      className="inquiry-overlay"
       role="dialog"
       aria-modal="true"
       aria-labelledby="inquiry-modal-title"
@@ -186,14 +186,14 @@ export function InquiryModal({
     >
       <div
         ref={dialogContentRef}
-        className="bg-bg-surface text-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-border-strong flex flex-col gap-5 max-h-[90vh] overflow-y-auto"
+        className="inquiry-dialog flex flex-col gap-5"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-0.5">
             <h3
               id="inquiry-modal-title"
-              className="font-display text-[22px] leading-[30px] font-bold text-white"
+              className="font-display text-[25px] leading-[1.2] font-semibold tracking-tight text-text-primary"
             >
               Start Your Project
             </h3>
@@ -207,7 +207,7 @@ export function InquiryModal({
             type="button"
             onClick={onClose}
             aria-label="Close contact form"
-            className="w-9 h-9 rounded-lg bg-bg-base border border-border-subtle text-text-muted hover:text-white hover:border-accent flex items-center justify-center transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright"
+            className="w-9 h-9 rounded-full bg-bg-base border border-border-subtle text-text-muted hover:text-accent hover:border-accent flex items-center justify-center transition-colors shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -215,23 +215,23 @@ export function InquiryModal({
 
         {submittedRecord ? (
           <div className="flex flex-col gap-4">
-            <div className="bg-accent-soft border border-accent/35 p-5 rounded-xl flex flex-col gap-2">
-              <div className="flex items-center gap-2 text-[14px] font-semibold text-white">
+            <div className="bg-accent-soft border border-accent/20 p-5 rounded-md flex flex-col gap-2">
+              <div className="flex items-center gap-2 text-[14px] font-semibold text-text-primary">
                 <CheckCircle2
-                  className="w-5 h-5 text-accent-bright shrink-0"
+                  className="w-5 h-5 text-accent shrink-0"
                   aria-hidden="true"
                 />
                 <span>Inquiry Saved</span>
               </div>
-              <p className="text-[14px] leading-[22px] text-white/85">
+              <p className="text-[14px] leading-[22px] text-text-primary">
                 Thanks, {submittedRecord.name}! Your request for{' '}
-                <span className="font-semibold text-white">
+                <span                 className="font-semibold text-text-primary">
                   {submittedRecord.service}
                 </span>{' '}
                 has been saved. For the fastest response, send it directly on
                 WhatsApp.
               </p>
-              <p className="font-mono text-[12px] text-accent-bright pt-1">
+              <p className="font-mono text-[12px] text-accent pt-1">
                 Reference: {submittedRecord.id} · {submittedRecord.submittedAt}
               </p>
             </div>
@@ -241,7 +241,7 @@ export function InquiryModal({
                 href={buildWhatsAppHref(submittedRecord)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-bright text-white px-5 py-3 rounded-lg text-[14px] font-semibold transition-colors"
+                className="button-primary w-full"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Send Details on WhatsApp</span>
@@ -250,14 +250,14 @@ export function InquiryModal({
                 <button
                   type="button"
                   onClick={() => setSubmittedRecord(null)}
-                  className="px-4 py-2 text-[13px] font-semibold text-text-muted hover:text-white transition-colors cursor-pointer"
+                  className="px-4 py-2 text-[13px] font-semibold text-text-muted hover:text-text-primary transition-colors cursor-pointer"
                 >
                   Send Another
                 </button>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-5 py-2 rounded-lg bg-bg-base border border-border-strong text-white text-[13px] font-semibold hover:border-white transition-colors cursor-pointer"
+                  className="px-5 py-2 rounded-md bg-bg-base border border-border-strong text-text-primary text-[13px] font-semibold hover:border-accent transition-colors cursor-pointer"
                 >
                   Done
                 </button>
@@ -269,7 +269,7 @@ export function InquiryModal({
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="client-name"
-                className="text-[12px] font-semibold text-white"
+                className="text-[12px] font-semibold text-text-primary"
               >
                 Your Name
               </label>
@@ -280,7 +280,7 @@ export function InquiryModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your full name"
-                className="rounded-lg border border-border-subtle bg-bg-base px-4 py-2.5 text-[14px] text-white placeholder:text-text-subtle focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+                className="mt-1"
               />
             </div>
 
@@ -288,7 +288,7 @@ export function InquiryModal({
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="client-phone"
-                  className="text-[12px] font-semibold text-white"
+                  className="text-[12px] font-semibold text-text-primary"
                 >
                   Phone / WhatsApp
                 </label>
@@ -298,14 +298,14 @@ export function InquiryModal({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98XXXXXX10"
-                  className="rounded-lg border border-border-subtle bg-bg-base px-4 py-2.5 text-[14px] text-white placeholder:text-text-subtle focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent tabular-nums"
+                  className="mt-1"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="client-email"
-                  className="text-[12px] font-semibold text-white"
+                  className="text-[12px] font-semibold text-text-primary"
                 >
                   Email Address
                 </label>
@@ -316,7 +316,7 @@ export function InquiryModal({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@business.com"
-                  className="rounded-lg border border-border-subtle bg-bg-base px-4 py-2.5 text-[14px] text-white placeholder:text-text-subtle focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+                  className="mt-1"
                 />
               </div>
             </div>
@@ -324,7 +324,7 @@ export function InquiryModal({
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="client-service"
-                className="text-[12px] font-semibold text-white"
+                className="text-[12px] font-semibold text-text-primary"
               >
                 Service Needed
               </label>
@@ -332,7 +332,7 @@ export function InquiryModal({
                 id="client-service"
                 value={service}
                 onChange={(e) => setService(e.target.value as ServiceCategory)}
-                className="rounded-lg border border-border-subtle bg-bg-base px-4 py-2.5 text-[14px] text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+                className="mt-1"
               >
                 {SERVICES.map((item) => (
                   <option key={item.id} value={item.title}>
@@ -345,7 +345,7 @@ export function InquiryModal({
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="client-notes"
-                className="text-[12px] font-semibold text-white"
+                className="text-[12px] font-semibold text-text-primary"
               >
                 Business &amp; Project Details{' '}
                 <span className="font-normal text-text-muted">(Optional)</span>
@@ -356,14 +356,14 @@ export function InquiryModal({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Tell me about your shop, clinic, salon, or website goal..."
-                className="rounded-lg border border-border-subtle bg-bg-base px-4 py-2.5 text-[14px] text-white placeholder:text-text-subtle focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent resize-none"
+                className="mt-1 resize-none"
               />
             </div>
 
             {error && (
               <p
                 role="alert"
-                className="text-[13px] font-medium text-red-300 bg-accent-soft border border-accent/45 rounded-lg px-3.5 py-2"
+                className="text-[13px] font-medium text-red-700 bg-red-50 border border-red-200 rounded-md px-3.5 py-2"
               >
                 {error}
               </p>
@@ -371,7 +371,7 @@ export function InquiryModal({
 
             <button
               type="submit"
-              className="mt-1 inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-bright text-white px-6 py-3.5 rounded-lg text-[14px] font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright"
+              className="button-primary w-full"
             >
               <span>Submit Request</span>
               <Send className="w-4 h-4" aria-hidden="true" />
@@ -381,10 +381,10 @@ export function InquiryModal({
               href={buildWhatsAppHref(null)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 text-[13px] font-medium text-text-muted hover:text-white transition-colors pt-1"
+              className="inline-flex items-center justify-center gap-2 text-[13px] font-medium text-text-muted hover:text-accent transition-colors pt-1"
             >
               <MessageCircle
-                className="w-4 h-4 text-accent-bright"
+                className="w-4 h-4 text-accent"
                 aria-hidden="true"
               />
               <span>Or chat directly on WhatsApp ({BRAND_INFO.phoneDisplay})</span>
