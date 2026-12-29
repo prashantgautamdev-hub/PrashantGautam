@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { NAV_ITEMS, ServiceCategory } from './data/agencyData';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
+import { HomeExperience } from './components/HomeExperience';
 import { ServicesSection } from './components/ServicesSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { AudienceSection } from './components/AudienceSection';
@@ -12,9 +12,9 @@ import { InquiryModal } from './components/InquiryModal';
 
 const PAGE_METADATA: Record<string, { title: string; description: string }> = {
   home: {
-    title: 'Prashant Gautam — Digital Growth',
+    title: 'Prashant Gautam — AI/ML Student & Developer',
     description:
-      'Helping local businesses grow online with modern websites and digital growth systems by Prashant Gautam.',
+      'The portfolio of Prashant Gautam, an AI/ML student and developer building ideas through technology.',
   },
   services: {
     title: 'Services — Prashant Gautam',
@@ -131,7 +131,11 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-bg-base text-text-primary">
+    <div
+      className={`min-h-screen flex flex-col bg-bg-base text-text-primary ${
+        currentPage.id === 'home' ? 'home-mode' : ''
+      }`}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-bg-surface focus:px-4 focus:py-3 focus:text-text-primary focus:ring-2 focus:ring-accent"
@@ -145,7 +149,7 @@ export default function App() {
 
       <main id="main-content" tabIndex={-1} className="flex-1">
         {currentPage.id === 'home' && (
-          <Hero onOpenInquiry={handleOpenInquiry} />
+          <HomeExperience onOpenInquiry={handleOpenInquiry} />
         )}
         {currentPage.id === 'services' && (
           <ServicesSection onOpenInquiry={handleOpenInquiry} />
@@ -164,6 +168,7 @@ export default function App() {
 
       <Footer
         onOpenInquiry={handleOpenInquiry}
+        isPortfolio={currentPage.id === 'home'}
       />
 
       <InquiryModal
