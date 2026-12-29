@@ -134,7 +134,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-bg-base text-text-primary">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-bg-surface focus:px-4 focus:py-3 focus:text-white focus:ring-2 focus:ring-accent-bright"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-bg-surface focus:px-4 focus:py-3 focus:text-text-primary focus:ring-2 focus:ring-accent"
       >
         Skip to content
       </a>

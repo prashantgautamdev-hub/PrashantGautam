@@ -19,7 +19,7 @@ const _pointerNdc = new THREE.Vector2();
 
 const LAPTOP_ANCHOR_X = 0;
 const LAPTOP_ANCHOR_Y = -0.05;
-const BASE_LAPTOP_SCALE = 0.96;
+const BASE_LAPTOP_SCALE = 0.82;
 const DEFAULT_ZOOM = 1.0;
 const MIN_ZOOM = 0.78;
 const MAX_ZOOM = 1.28;
@@ -524,7 +524,7 @@ export function InteractiveLaptop3D() {
             resetActionRef.current?.();
           }}
           aria-label="Reset laptop view"
-          className="absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bg-surface/95 border border-border-subtle text-[11px] font-medium text-text-muted hover:text-white hover:border-accent-bright transition-colors cursor-pointer whitespace-nowrap"
+          className="absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bg-surface/95 border border-border-subtle text-[11px] font-medium text-text-muted hover:text-accent hover:border-accent-bright transition-colors cursor-pointer whitespace-nowrap"
         >
           <RotateCcw className="w-3 h-3 text-accent-bright" aria-hidden="true" />
           <span>Reset view</span>

@@ -8,60 +8,44 @@ import {
 import { AudienceItem, TARGET_AUDIENCE } from '../data/agencyData';
 
 function AudienceIcon({ type }: { type: AudienceItem['icon'] }) {
+  const props = { size: 23, strokeWidth: 1.6, 'aria-hidden': true as const };
   switch (type) {
     case 'retail':
-      return <Store className="w-5 h-5" aria-hidden="true" />;
+      return <Store {...props} />;
     case 'restaurant':
-      return <UtensilsCrossed className="w-5 h-5" aria-hidden="true" />;
+      return <UtensilsCrossed {...props} />;
     case 'salon':
-      return <Scissors className="w-5 h-5" aria-hidden="true" />;
+      return <Scissors {...props} />;
     case 'clinic':
-      return <Stethoscope className="w-5 h-5" aria-hidden="true" />;
+      return <Stethoscope {...props} />;
     case 'coaching':
-      return <GraduationCap className="w-5 h-5" aria-hidden="true" />;
+      return <GraduationCap {...props} />;
   }
 }
 
 export function AudienceSection() {
   return (
-    <section
-      id="who-we-help"
-      className="bg-bg-surface py-20 border-b border-border-subtle"
-    >
-      <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-12">
-        <div
-          data-reveal
-          className="text-center flex flex-col items-center gap-2 max-w-2xl mx-auto"
-        >
-          <span className="text-[13px] font-semibold uppercase tracking-wider text-accent-bright">
-            Who I Help
-          </span>
-          <h2 className="font-display text-[28px] leading-[36px] md:text-[38px] md:leading-[46px] tracking-[-0.025em] font-bold text-white text-balance">
-            Built for Growing Local Businesses
-          </h2>
-          <p className="text-[15px] leading-[24px] text-text-muted">
-            Tailored websites, local search visibility, and WhatsApp lead
-            systems designed for businesses that serve real local customers.
+    <section id="who-we-help" className="section-shell surface">
+      <div className="site-container">
+        <div data-reveal className="section-heading">
+          <div className="section-heading-copy">
+            <span className="eyebrow">Who I help / Your next chapter</span>
+            <h1 className="section-title">Made for the people behind local business.</h1>
+          </div>
+          <p className="section-intro">
+            Your work is personal. Your online presence should feel that way,
+            too—with the right tools for the way your customers find you.
           </p>
         </div>
-
-        <div className="reveal-stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">
+        <div className="audience-grid">
           {TARGET_AUDIENCE.map((item) => (
-            <article
-              key={item.id}
-              data-reveal
-              className="h-full bg-bg-base border border-border-subtle hover:border-accent/55 rounded-2xl p-5 flex flex-col gap-4 transition-colors duration-200"
-            >
-              <div className="w-10 h-10 rounded-lg bg-accent-soft border border-accent/25 text-accent-bright flex items-center justify-center shrink-0">
+            <article key={item.id} data-reveal className="audience-item">
+              <span className="audience-icon">
                 <AudienceIcon type={item.icon} />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <h3 className="font-display text-[16px] leading-[23px] font-bold text-white">
-                  {item.title}
-                </h3>
-                <p className="text-[13px] leading-[21px] text-text-muted">
-                  {item.description}
-                </p>
+              </span>
+              <div>
+                <h2>{item.title}</h2>
+                <p>{item.description}</p>
               </div>
             </article>
           ))}

@@ -56,7 +56,7 @@ export function buildLaptopModel(maxAnisotropy: number): LaptopBuild {
   // Shared materials
   const aluminumMat = trackMat(
     new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#1E1E1E'),
+      color: new THREE.Color('#B9BDC8'),
       metalness: 0.88,
       roughness: 0.32,
       roughnessMap: aluminumRoughTex,

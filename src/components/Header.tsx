@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, ServiceCategory } from '../data/agencyData';
 import { PGLogo } from './PGLogo';
 
@@ -19,11 +19,12 @@ interface HeaderProps {
 
 export function Header({ activeSection, onOpenInquiry }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const navItems = activeSection === 'home' ? HOME_NAV_ITEMS : NAV_ITEMS;
   const [currentAnchor, setCurrentAnchor] = useState('home');
+  const isHome = activeSection === 'home';
+  const navItems = isHome ? HOME_NAV_ITEMS : NAV_ITEMS;
 
   useEffect(() => {
-    if (activeSection !== 'home' || !('IntersectionObserver' in window)) return;
+    if (!isHome || !('IntersectionObserver' in window)) return;
     const sections = HOME_NAV_ITEMS
       .map((item) => document.getElementById(item.id))
       .filter((section): section is HTMLElement => section !== null);
@@ -38,119 +39,73 @@ export function Header({ activeSection, onOpenInquiry }: HeaderProps) {
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [activeSection]);
+  }, [isHome]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMobileMenuOpen(false);
-      }
+      if (event.key === 'Escape') setMobileMenuOpen(false);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  const activeItem = (id: string) =>
+    isHome ? currentAnchor === id : activeSection === id;
+  const openInquiry = () => {
+    setMobileMenuOpen(false);
+    onOpenInquiry("Let's talk");
+  };
+
   return (
-    <header className={`sticky top-0 z-40 bg-bg-base/95 backdrop-blur-sm border-b border-border-subtle ${activeSection === 'home' ? 'cinematic-header' : ''}`}>
-      <div className={`max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between gap-8 ${activeSection === 'home' ? 'cinematic-header-inner' : ''}`}>
-        {/* Zone 1: Minimalist PG monogram & single-line brand name */}
-        <a
-          href="/"
-          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright rounded-lg shrink-0"
-        >
+    <header className={`site-header${isHome ? ' cinematic-header' : ''}`}>
+      <div className={`site-header-inner${isHome ? ' cinematic-header-inner' : ''}`}>
+        <a href="/" aria-label="Prashant Gautam home">
           <PGLogo />
         </a>
-
-        {/* Zone 2: Clean single-line navigation links */}
-        <nav
-          aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-7"
+        <nav className="site-nav" aria-label="Primary navigation">
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              aria-current={activeItem(item.id) ? 'location' : undefined}
+            >
+              {item.label === 'Who We Help' ? 'Who I Help' : item.label}
+            </a>
+          ))}
+        </nav>
+        <button
+          type="button"
+          className="button-primary header-cta"
+          onClick={openInquiry}
         >
-          {navItems.map((item) => {
-            const isActive = activeSection === 'home'
-              ? currentAnchor === item.id
-              : activeSection === item.id;
-            return (
+          Let&apos;s Talk <ArrowUpRight size={15} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="mobile-menu"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation"
+        >
+          {mobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
+        </button>
+      </div>
+      {mobileMenuOpen && (
+        <div className="mobile-panel" id="mobile-navigation">
+          <nav aria-label="Mobile navigation">
+            {navItems.map((item) => (
               <a
                 key={item.id}
                 href={item.href}
-                aria-current={isActive ? 'location' : undefined}
-                className={`text-[14px] font-medium pb-1 border-b-2 transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright rounded-sm ${
-                  isActive
-                    ? 'text-white border-accent'
-                    : 'text-text-muted border-transparent hover:text-white'
-                }`}
+                aria-current={activeItem(item.id) ? 'location' : undefined}
+                onClick={() => setMobileMenuOpen(false)}
               >
-                {item.label}
+                {item.label === 'Who We Help' ? 'Who I Help' : item.label}
               </a>
-            );
-          })}
-        </nav>
-
-        {/* Zone 3: Single primary action + mobile menu toggle */}
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => onOpenInquiry('New Project Inquiry')}
-            className="hidden sm:inline-flex items-center justify-center bg-accent hover:bg-accent-bright text-white px-5 py-2.5 rounded-lg text-[13px] font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright"
-          >
-            Start Your Project
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label={
-              mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
-            }
-            aria-expanded={mobileMenuOpen}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg bg-bg-surface text-white border border-border-subtle hover:border-accent transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright"
-          >
-            {mobileMenuOpen ? (
-              <X className="w-5 h-5" aria-hidden="true" />
-            ) : (
-              <Menu className="w-5 h-5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-bg-surface border-t border-border-subtle px-4 py-6">
-          <nav
-            aria-label="Mobile Navigation"
-            className="flex flex-col gap-4 max-w-7xl mx-auto"
-          >
-            {navItems.map((item) => {
-              const isActive = activeSection === 'home'
-                ? currentAnchor === item.id
-                : activeSection === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-current={isActive ? 'location' : undefined}
-                  className={`text-[15px] font-semibold py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright rounded-sm ${
-                    isActive
-                      ? 'text-accent-bright'
-                      : 'text-white hover:text-accent-bright'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenInquiry('New Project Inquiry');
-              }}
-              className="mt-2 inline-flex items-center justify-center bg-accent hover:bg-accent-bright text-white px-5 py-3 rounded-lg text-[14px] font-semibold transition-colors cursor-pointer"
-            >
-              Start Your Project
+            ))}
+            <button type="button" className="button-primary" onClick={openInquiry}>
+              Let&apos;s Talk <ArrowUpRight size={15} aria-hidden="true" />
             </button>
           </nav>
         </div>
